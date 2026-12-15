@@ -1,0 +1,8 @@
+# Internal source documents — never publish
+*.docx
+*.pptx
+# Local tooling
+.claude/
+.impeccable/
+# Build output (site is served from the source files)
+dist/
