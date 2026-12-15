@@ -965,7 +965,7 @@ body.present.idle{cursor:none}
   .chapters button .cn{margin:0}
   .flow{grid-template-columns:1fr;gap:0}
   .pipe{padding:14px 0;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
-  .payroll,.bes,.pay-grid,.sec-grid,.tanim,.rapor,.dist,.cons{grid-template-columns:1fr}
+  .payroll,.bes,.pay-grid,.sec-grid,.tanim,.rapor,.dist,.cons{grid-template-columns:minmax(0,1fr)}
   .hero-grid{grid-template-columns:1fr}
   .hero-visual{order:-1;max-width:520px;justify-self:center}
   .rail{display:none}
@@ -999,6 +999,328 @@ body.present.idle{cursor:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
+}
+
+/* ==========================================================
+   10 · FAZ II — legacy vs modern compare
+   ========================================================== */
+.compare{position:relative;height:440px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);--x:50%;user-select:none;-webkit-user-select:none}
+.compare:has(.cmp-range:focus-visible){outline:2px solid var(--g);outline-offset:3px}
+.cmp-layer{position:absolute;inset:0;display:grid;place-items:center;padding:56px 28px 28px}
+.cmp-layer.legacy{background:#4E7A86}
+.cmp-layer.modern{background:var(--bg-2);clip-path:inset(0 0 0 var(--x))}
+.cmp-tag{position:absolute;top:16px;padding:6px 12px;border-radius:99px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.5);color:#fff}
+.legacy .cmp-tag{left:16px}
+.modern .cmp-tag{right:16px;background:var(--g)}
+.cmp-handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(14,27,21,.15);pointer-events:none;z-index:3}
+.cmp-handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:99px;background:#fff;box-shadow:var(--shadow-lg);display:grid;place-items:center}
+.cmp-handle span::before{content:"◂ ▸";font-size:12px;color:var(--ink);letter-spacing:1px}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+
+.lg-win{width:min(640px,100%);background:#D4D0C8;border:2px solid;border-color:#fff #404040 #404040 #fff;font-family:Tahoma,"MS Sans Serif",Arial,sans-serif;font-size:12px;color:#000;box-shadow:6px 6px 0 rgba(0,0,0,.25)}
+.lg-title{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#0A246A,#3A6EA5);color:#fff;font-weight:700;padding:3px 4px}
+.lg-btns{display:flex;gap:2px}
+.lg-btns i{display:block;width:16px;height:14px;background:#D4D0C8;border:1px solid;border-color:#fff #404040 #404040 #fff}
+.lg-menu{display:flex;gap:14px;padding:3px 8px;border-bottom:1px solid #808080}
+.lg-tool{display:flex;gap:3px;padding:4px 6px;border-bottom:1px solid #808080}
+.lg-tool i{display:block;width:20px;height:18px;border:1px solid;border-color:#fff #808080 #808080 #fff}
+.lg-tool b{width:6px}
+.lg-body{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg-body fieldset{border:1px solid #808080;padding:6px 8px 8px;margin:0;display:grid;gap:5px;align-content:start}
+.lg-body legend{padding:0 4px}
+.lg-body label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lg-in{background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 4px;min-width:84px;font-family:"Courier New",monospace;font-size:12px}
+.lg-in.w2{min-width:128px}
+.lg-in.r{text-align:right}
+.lg-grid{grid-column:1/-1;display:grid;grid-template-columns:64px 1fr 1fr 1fr;background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;font-family:"Courier New",monospace;font-size:12px}
+.lg-grid div{padding:2px 6px;border-right:1px solid #D4D0C8;border-bottom:1px solid #D4D0C8;white-space:nowrap;overflow:hidden}
+.lg-grid div:nth-child(-n+4){background:#D4D0C8;font-family:Tahoma,Arial,sans-serif;font-weight:700;border-color:#808080}
+.lg-status{display:flex;gap:4px;padding:3px}
+.lg-status span{border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 6px}
+.lg-status span:first-child{flex:1}
+
+.md-app{width:min(640px,100%);display:grid;grid-template-columns:56px 1fr;background:var(--surface);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden}
+.md-side{background:var(--ink);display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0}
+.md-logo{width:30px;height:30px;border-radius:9px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:6px}
+.md-nav{width:22px;height:6px;border-radius:99px;background:rgba(255,255,255,.18)}
+.md-nav.on{background:var(--g-bright)}
+.md-main{padding:18px;display:grid;gap:14px}
+.md-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.md-top small{display:block;font-size:12px;color:var(--ink-3)}
+.md-top b{font-size:16px;letter-spacing:-.01em}
+.md-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.md-kpis div{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.md-kpis small{display:block;font-size:11.5px;color:var(--ink-3)}
+.md-kpis b{font-size:15px}
+.md-rows{display:grid;gap:6px}
+.md-rows div{display:grid;grid-template-columns:28px 1fr auto auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);font-size:13.5px}
+.md-rows .avatar{width:28px;height:28px;border-radius:8px;font-size:11px}
+.md-rows .old{color:var(--ink-3);text-decoration:line-through;font-family:var(--f-mono);font-size:12.5px}
+.md-rows .new{font-family:var(--f-mono);font-weight:600;color:var(--g-800);font-size:13px}
+
+.phase-line{display:flex;align-items:center;gap:16px;margin-top:22px}
+.ph{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);flex:none}
+.ph b{display:block;font-size:15px}
+.ph small{display:block;font-size:12.5px;color:var(--ink-3)}
+.ph-dot{width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--g);color:#fff;flex:none}
+.ph-dot i[data-i]{width:16px;height:16px}
+.ph.now .ph-dot{background:var(--g-50)}
+.ph-bar{flex:1;height:2px;background:var(--line-2);position:relative;overflow:hidden}
+.ph-bar span{position:absolute;inset:0;background:linear-gradient(90deg,var(--g),var(--g-bright));transform-origin:left;animation:phGrow 2.6s var(--ease) infinite}
+@keyframes phGrow{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+.wp{margin-top:30px}
+.wp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-size:13px}
+.wp-track{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:14px}
+.wp-track::before{content:"";position:absolute;left:20px;right:20px;top:19px;height:2px;background:var(--line-2)}
+.wp-fill{position:absolute;left:20px;top:19px;height:2px;width:0;background:var(--g);transition:width .5s var(--ease)}
+.wp-b{position:relative;z-index:1;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;padding:0 2px}
+.wp-n{width:40px;height:40px;border-radius:99px;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line-2);font-family:var(--f-mono);font-size:13px;color:var(--ink-3);transition:all .35s var(--ease)}
+.wp-b:hover .wp-n{border-color:var(--ink-3)}
+.wp-b.past .wp-n{border-color:var(--g);color:var(--g)}
+.wp-b.is-on .wp-n{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 0 0 5px var(--g-50)}
+.wp-t{font-size:12.5px;line-height:1.25;color:var(--ink-2);font-weight:520}
+.wp-b.is-on .wp-t{color:var(--ink)}
+.wp-panel{padding:20px 22px}
+.wp-panel.flip{animation:fieldIn .45s var(--ease) both}
+.wp-ph{display:flex;align-items:center;gap:14px}
+.wp-ph .btn{margin-left:auto}
+.wp-ph b{display:block;font-size:18px;letter-spacing:-.02em}
+.wp-ic{width:42px;height:42px;border-radius:12px;background:var(--g-50);color:var(--g);display:grid;place-items:center;flex:none}
+.wp-ic i[data-i]{width:20px;height:20px}
+.wp-panel p{margin:12px 0 0;color:var(--ink-2);font-size:14.5px;max-width:72ch}
+.wp-items{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.wp-items li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:13px;animation:fieldIn .45s var(--ease) both;animation-delay:var(--d)}
+.wp-items i[data-i]{width:14px;height:14px;color:var(--g)}
+
+/* ==========================================================
+   11 · BÜTÇE
+   ========================================================== */
+.bud{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+.bud-ctrl{display:grid;gap:18px}
+.bud-ctrl .card-head{margin-bottom:0}
+.bud-sc{display:flex}
+.bud-sc button{flex:1}
+.sc-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;flex:none}
+.sc-dot.a{background:#AEB9B2}
+.sc-dot.b{background:var(--g)}
+.bud-fields{display:grid;gap:14px}
+.fld{display:grid;gap:7px;font-size:13px;color:var(--ink-2)}
+.fld>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:520}
+.fld>span b{font-family:var(--f-mono);color:var(--ink);font-size:14px}
+.fld small{color:var(--ink-3);font-weight:400}
+.fld select,select.sel,.hire-add select{height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);font:inherit;font-size:13.5px;color:var(--ink);min-width:0}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.fld.chk{display:flex;align-items:center;gap:9px;height:36px;cursor:pointer}
+.fld input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--g) var(--p,0%),var(--line) var(--p,0%));outline:none;margin:8px 0}
+.fld input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:99px;background:#fff;border:2px solid var(--g);box-shadow:0 2px 8px rgba(11,122,78,.35);cursor:grab}
+.fld input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:99px;background:#fff;border:2px solid var(--g);cursor:grab}
+.fld input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--g-100)}
+.ua-ck,.fld.chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line-2);margin:0;background:#fff center/12px no-repeat;cursor:pointer;flex:none;transition:background-color .2s,border-color .2s}
+.ua-ck:checked,.fld.chk input:checked{background-color:var(--g);border-color:var(--g);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ua-ck:disabled{opacity:.55;cursor:default}
+.ua-ck:focus-visible,.fld.chk input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+
+.hires{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
+.hire-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hire-list li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);animation:fieldIn .4s var(--ease) both}
+.hire-cnt{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--g-800);background:var(--g-50);border-radius:8px;padding:3px 7px}
+.hire-list b{display:block;font-size:13.5px}
+.hire-list small{display:block;font-size:12px;color:var(--ink-3)}
+.hire-x{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3)}
+.hire-x:hover{background:var(--line);color:var(--ink)}
+.hire-x i[data-i]{width:14px;height:14px}
+.hire-list li.hire-empty{display:block;color:var(--ink-3);font-size:13px;background:none;border-style:dashed}
+.hire-add{display:grid;grid-template-columns:1fr auto auto auto;gap:6px}
+
+.bud-out{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.bud-kpis{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:10px}
+.bud-kpis>div{padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.bud-kpis small{display:flex;align-items:center;font-size:12.5px;color:var(--ink-3)}
+.bud-kpis b{display:block;font-size:24px;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.bud-kpis .diff{background:var(--ink);border-color:var(--ink);color:#fff;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:8px}
+.bud-kpis .diff small{color:#B3C4BA;grid-column:1/-1}
+.bud-kpis .diff span{font-family:var(--f-mono);font-size:13px;color:#FFD28A;padding-bottom:4px}
+.bud-kpis .diff.neg span{color:#A9C4FF}
+.bud-chart .legend{margin-top:0}
+.gbars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:210px;align-items:stretch}
+.gb{display:grid;grid-template-rows:1fr auto;gap:6px;height:100%;padding:6px 2px 4px;border-radius:10px;transition:background .25s}
+.gb:hover{background:var(--bg)}
+.gb.is-on{background:var(--g-50)}
+.gb-col{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:100%;transition:opacity .3s}
+.gbars.picked .gb:not(.is-on) .gb-col{opacity:.4}
+.gb-col i{display:block;width:38%;max-width:16px;border-radius:5px 5px 2px 2px;height:0;transition:height .8s var(--ease)}
+.gb-col i.a{background:#AEB9B2}
+.gb-col i.b{background:var(--g)}
+.gb small{font-size:11.5px;color:var(--ink-3);font-family:var(--f-mono)}
+.gb.is-on small{color:var(--g-800);font-weight:600}
+
+.why{display:grid}
+.why-row{display:grid;grid-template-columns:1.6fr .8fr .8fr 1.3fr .9fr;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.why-row:last-child{border-bottom:0}
+.why-row b{font-family:var(--f-mono);font-size:12.5px;font-weight:500;text-align:right;color:var(--ink-2)}
+.why-row em,.cb em{font-style:normal;font-family:var(--f-mono);font-size:12.5px;font-weight:600;text-align:right}
+em.up{color:#8A5A10}
+em.dn{color:var(--blue)}
+.why-h{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:0}
+.why-h span:nth-child(2),.why-h span:nth-child(3),.why-h span:nth-child(5){text-align:right}
+.why-bar{position:relative;height:10px;border-radius:99px;background:var(--bg-2)}
+.why-bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
+.why-bar i{position:absolute;top:0;bottom:0;border-radius:99px;transition:width .6s var(--ease)}
+.why-bar i.up{left:50%;background:var(--amber)}
+.why-bar i.dn{right:50%;background:var(--blue)}
+
+/* ==========================================================
+   12 · FAZ II MODÜLLERİ
+   ========================================================== */
+.mod2{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.fn-card{display:grid;gap:12px;align-content:start}
+.fn-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fn-list li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--bg);font-size:13.5px;font-weight:520}
+.fn-list li::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--g);flex:none}
+.fn-card .footnote{margin-top:0}
+.tbl td.empty-row{text-align:center;color:var(--ink-3);padding:36px 10px}
+.tbl tr.row-in td{animation:fieldIn .4s var(--ease) both}
+.tbl tr.bad td{background:var(--red-50)}
+.tbl tr.off td:not(:first-child){opacity:.45}
+.map .side{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font-family:var(--f-mono);font-size:11px;font-weight:600;margin-right:8px}
+.map .side.B{background:var(--amber-50);color:#8A5A10}
+.map .side.A{background:var(--blue-50);color:var(--blue)}
+.map-sel{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+tr.bad .map-sel{border-color:var(--red);color:var(--red)}
+.recon{display:grid;gap:14px;align-content:start}
+.recon-rows{display:grid}
+.recon-rows div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.recon-rows b{font-family:var(--f-mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+.recon-res{display:grid;gap:6px;justify-items:start}
+.recon-res small{font-size:12.5px;color:var(--ink-3)}
+.recon-res .pill i[data-i]{width:14px;height:14px}
+
+.ua-ctrl{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:end;margin-bottom:14px}
+.ua-groups{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ua-groups .mono-label{margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line-2);font-size:13px;font-weight:520;color:var(--ink-3);transition:all .25s}
+.chip i[data-i]{width:0;overflow:hidden;transition:width .25s}
+.chip.is-on{background:var(--g-50);border-color:var(--g-100);color:var(--g-800)}
+.chip.is-on i[data-i]{width:14px}
+.ua-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+
+.enc-fields{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.enc-fields li{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);transition:background .35s,border-color .35s}
+.enc-fields label{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:540;cursor:pointer}
+.enc-fields code{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.enc-fields li.enc{background:#0F1914;border-color:#0F1914}
+.enc-fields li.enc label{color:#DCE7E0}
+.enc-fields li.enc code{color:#7EE0AE}
+.enc-fields li.enc .pill.ok{background:rgba(23,178,106,.18);color:#7EE0AE}
+.enc-prog .batchbar b{font-size:12.5px}
+.verify{list-style:none;margin:0;padding:0;display:grid}
+.verify li{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:start;font-size:13.5px;color:var(--ink-2);padding:9px 0;border-bottom:1px dashed var(--line)}
+.verify li::before{content:"";width:18px;height:18px;border-radius:99px;border:1.5px dashed var(--line-2);box-sizing:border-box;transition:all .3s}
+.verify li.ok::before{border:0;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+.verify li small{grid-column:2;font-family:var(--f-mono);font-size:12px;color:var(--g-800);animation:fieldIn .4s var(--ease) both}
+.keybox{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:13px;color:var(--ink-2);line-height:1.5}
+.keybox i[data-i]{width:20px;height:20px;color:var(--g)}
+.keybox p{margin:0}
+
+/* ==========================================================
+   13 · YZ DESTEKLİ KONTROL
+   ========================================================== */
+.ai{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.ai-scan .batchbar{margin:0 0 12px}
+.ai-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ai-empty{padding:30px 16px;text-align:center;color:var(--ink-3);font-size:13.5px;border:1.5px dashed var(--line-2);border-radius:14px}
+.ai-it{animation:fieldIn .45s var(--ease) both;animation-delay:var(--d)}
+.ai-it button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);transition:border-color .25s,box-shadow .25s,background .25s}
+.ai-it button:hover{border-color:var(--line-2)}
+.ai-it.is-on button{border-color:var(--g);box-shadow:0 0 0 3px var(--g-50)}
+.ai-it.done button{background:var(--bg)}
+.ai-it b{display:block;font-size:14px}
+.ai-it b small{font-weight:400;color:var(--ink-3);font-size:12px}
+.ai-t{display:block;font-size:13px;color:var(--ink-2);margin-top:1px}
+.ai-tag{display:inline-block;margin-top:5px;font-family:var(--f-mono);font-size:11px;padding:2px 7px;border-radius:6px;background:var(--blue-50);color:var(--blue)}
+.ai-score{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:var(--f-mono);font-size:14px;font-weight:600;flex:none}
+.ai-score.bad{background:var(--red-50);color:var(--red)}
+.ai-score.warn{background:var(--amber-50);color:#8A5A10}
+.ai-score.idle,.ai-score.rule{background:var(--bg-2);color:var(--ink-2)}
+.ai-detail{display:grid;gap:12px;align-content:start;min-height:440px;position:sticky;top:calc(var(--top) + 20px)}
+.ai-detail .card-head{margin-bottom:0}
+.ai-detail .avatar{width:36px;height:36px;border-radius:10px;font-size:12px}
+.ai-ph{display:grid;place-items:center;align-content:center;gap:10px;text-align:center;color:var(--ink-3);min-height:390px;font-size:14px}
+.ai-ph p{margin:0;max-width:30ch}
+.ai-ph i[data-i]{width:36px;height:36px;color:var(--line-2)}
+.ai-top{display:flex;gap:14px;align-items:center}
+.gauge{position:relative;width:64px;height:64px;flex:none}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:6}
+.g-bg{stroke:var(--bg-2)}
+.g-fg{stroke-linecap:round;transition:stroke-dasharray .8s var(--ease)}
+.g-fg.bad{stroke:var(--red)}
+.g-fg.warn{stroke:var(--amber)}
+.g-fg.idle{stroke:var(--ink-3)}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:17px}
+.ai-why{margin:4px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.ai-spark{width:100%;height:70px;display:block}
+.ai-spark polyline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ai-spark .hist{stroke:var(--ink-3)}
+.ai-spark .now{stroke:var(--red);stroke-dasharray:4 3}
+.ai-spark .dot{fill:var(--red)}
+.contrib{display:grid}
+.cb{display:grid;grid-template-columns:100px 1fr 90px;gap:12px;align-items:center;padding:6px 0;font-size:13.5px}
+.ai-rule{display:flex;gap:12px}
+.ai-rule b{display:block;font-size:15px;margin-top:2px}
+.ai-act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.ai-act i[data-i]{width:15px;height:15px}
+.ai-foot{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:16px}
+.ai-final{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ai-final>div{flex:1;display:grid;gap:6px}
+.ai-final b{font-size:15px}
+.ai-metrics{padding:18px 20px;border-radius:18px;border:1px dashed var(--line-2)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.metrics>div{display:grid;gap:4px;justify-items:start;align-content:start}
+.metrics i[data-i]{width:18px;height:18px;color:var(--g)}
+.metrics b{font-size:14px}
+.metrics small{font-size:12.5px;color:var(--ink-3);line-height:1.4}
+
+@media (max-width:1180px){
+  .bud,.mod2,.ai,.ai-foot{grid-template-columns:minmax(0,1fr)}
+  .ai-detail{position:static;min-height:0}
+  .ai-ph{min-height:200px}
+  .wp-t{display:none}
+}
+@media (max-width:820px){
+  .tabs{max-width:100%;overflow-x:auto}
+  .compare{height:560px}
+  .cmp-layer{padding:52px 12px 16px}
+  .lg-body{grid-template-columns:1fr}
+  .lg-menu span:nth-child(n+5){display:none}
+  .md-rows div{grid-template-columns:28px 1fr auto}
+  .md-rows .old{display:none}
+  .phase-line{flex-direction:column;align-items:stretch;gap:8px}
+  .ph-bar{display:none}
+  .ph{flex-wrap:wrap}
+  .wp-track{grid-template-columns:repeat(9,1fr);gap:2px}
+  .wp-n{width:30px;height:30px;font-size:11.5px}
+  .wp-track::before,.wp-fill{top:14px;left:15px}
+  .wp-track::before{right:15px}
+  .wp-ph{flex-wrap:wrap}
+  .bud-kpis{grid-template-columns:1fr}
+  .hire-add{grid-template-columns:1fr 1fr}
+  .why-row{grid-template-columns:1.3fr 1fr .9fr}
+  .why-row>b,.why-h span:nth-child(2),.why-h span:nth-child(3){display:none}
+  .gbars{gap:2px}
+  .ua-ctrl{grid-template-columns:1fr}
+  .enc-fields li{grid-template-columns:1fr auto}
+  .enc-fields code{grid-column:1/-1;grid-row:2}
+  .metrics{grid-template-columns:1fr}
+  .ai-final{flex-direction:column;align-items:stretch}
+  .card-head .row-gap{flex-wrap:wrap}
+}
+.btn-primary.done:disabled{background:var(--g-50);color:var(--g-800)}
+@media (max-width:820px){
+  .sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sum{padding:18px;min-width:0}
+  .sum p{overflow-wrap:anywhere}
 }
 
 </style>
@@ -1670,11 +1992,322 @@ body.present.idle{cursor:none}
   </div>
 </section>
 
-<!-- ============ 10 ÖZET ============ -->
+<!-- ============ 10 FAZ II · MODERNİZASYON ============ -->
+<section class="sec" id="faz2" data-title="Faz II" data-sub="Oracle Forms’tan .NET MVC’ye">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal"><span class="num">10</span>Sürüm Yükseltme Projesi</div>
+      <h2 class="reveal">Köklü bir sistem, <em>yeni nesil</em> bir mimariye taşınıyor.</h2>
+      <p class="lead reveal">Garanti BBVA ve iştiraklerinin uzun yıllardır kullandığı, Oracle Forms 6i ile geliştirilmiş Bilişim Bordro, .NET MVC ile web tabanlı olarak yeniden geliştiriliyor. Faz I’de web tabanlı uygulama kuruldu; Faz II’de kritik modüller bu yapıya taşınıyor. Ayırıcıyı sürükleyip eski ve yeni arayüzü karşılaştırın.</p>
+    </header>
+
+    <div class="compare reveal" id="compare">
+      <!-- legacy -->
+      <div class="cmp-layer legacy" aria-hidden="true">
+        <div class="lg-win">
+          <div class="lg-title"><span>Bilişim Bordro - [Ücret Artış İşlemleri]</span><span class="lg-btns"><i></i><i></i><i></i></span></div>
+          <div class="lg-menu"><span><u>A</u>ction</span><span><u>E</u>dit</span><span><u>Q</u>uery</span><span><u>B</u>lock</span><span><u>R</u>ecord</span><span><u>F</u>ield</span><span><u>H</u>elp</span></div>
+          <div class="lg-tool"><i></i><i></i><i></i><b></b><i></i><i></i><i></i><i></i><b></b><i></i><i></i></div>
+          <div class="lg-body">
+            <fieldset><legend>Personel</legend>
+              <label>Sicil No <span class="lg-in">10457</span></label>
+              <label>Adı Soyadı <span class="lg-in w2">A•••• Y••••</span></label>
+              <label>İşyeri <span class="lg-in w2">GENEL MUDURLUK</span></label>
+            </fieldset>
+            <fieldset><legend>Ücret Bilgileri</legend>
+              <label>Mevcut Ücret <span class="lg-in r">85.000,00</span></label>
+              <label>Artış Oranı % <span class="lg-in r">25,00</span></label>
+              <label>Yeni Ücret <span class="lg-in r">106.250,00</span></label>
+              <label>Geç. Tarihi <span class="lg-in">01/01/2027</span></label>
+            </fieldset>
+            <div class="lg-grid"><div>SICIL</div><div>ADI SOYADI</div><div>UCRET</div><div>YENI UCRET</div>
+              <div>10457</div><div>A**** Y****</div><div>85.000,00</div><div>106.250,00</div>
+              <div>10482</div><div>M**** K****</div><div>78.200,00</div><div>97.750,00</div>
+              <div>10415</div><div>S**** D****</div><div>91.400,00</div><div>114.250,00</div></div>
+          </div>
+          <div class="lg-status"><span>Record: 1/3</span><span>&lt;OSC&gt;</span><span>&lt;DBG&gt;</span></div>
+        </div>
+        <span class="cmp-tag">Oracle Forms 6i · istemci–sunucu</span>
+      </div>
+      <!-- modern -->
+      <div class="cmp-layer modern" id="cmpModern" aria-hidden="true">
+        <div class="md-app">
+          <aside class="md-side"><span class="md-logo">B</span><span class="md-nav on"></span><span class="md-nav"></span><span class="md-nav"></span><span class="md-nav"></span></aside>
+          <div class="md-main">
+            <div class="md-top"><div><small>Ücret Artış İşlemleri</small><b>Senaryo · 2027 Genel Artış</b></div><span class="pill ok">Kesinleşmeye hazır</span></div>
+            <div class="md-kpis"><div><small>Kapsam</small><b>3 çalışan</b></div><div><small>Artış</small><b>%25</b></div><div><small>Geçerlilik</small><b>01.01.2027</b></div></div>
+            <div class="md-rows">
+              <div><span class="avatar">AY</span><b>A•••• Y••••</b><span class="old">₺85.000</span><span class="new">₺106.250</span></div>
+              <div><span class="avatar">MK</span><b>M•••• K••••</b><span class="old">₺78.200</span><span class="new">₺97.750</span></div>
+              <div><span class="avatar">SD</span><b>S•••• D••••</b><span class="old">₺91.400</span><span class="new">₺114.250</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="cmp-tag g">.NET MVC · web tabanlı</span>
+      </div>
+      <div class="cmp-handle" id="cmpHandle"><span></span></div>
+      <input type="range" class="cmp-range" id="cmpRange" min="0" max="100" value="50" aria-label="Eski ve yeni arayüz karşılaştırması">
+    </div>
+
+    <div class="phase-line reveal">
+      <div class="ph done"><span class="ph-dot"><i data-i="check"></i></span><div><b>Faz I</b><small>Web tabanlı uygulama altyapısı kuruldu</small></div><span class="pill ok">Tamamlandı</span></div>
+      <div class="ph-bar"><span></span></div>
+      <div class="ph now"><span class="ph-dot"><span class="live-dot"></span></span><div><b>Faz II</b><small>Modüller .NET MVC ile yeniden geliştiriliyor</small></div><span class="pill warn">Devam ediyor</span></div>
+    </div>
+
+    <div class="wp reveal">
+      <div class="wp-head"><span class="mono-label">Faz II · İş paketleri</span><span class="muted">Bir paket seçin</span></div>
+      <div class="wp-track" id="wpTrack" role="tablist"></div>
+      <div class="wp-panel card" id="wpPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 BÜTÇE MODÜLÜ ============ -->
+<section class="sec alt" id="butce" data-title="Bütçe" data-sub="Personel bordro bütçesi">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal"><span class="num">11</span>Personel Bordro Bütçesi · Faz II</div>
+      <h2 class="reveal">Gelecek yılın personel maliyeti, <em>senaryolarla</em>.</h2>
+      <p class="lead reveal">Mevcut çalışanlar ve işe alınması planlanan kişiler aynı bütçe hesabında. Ücret artışı, prim ve işe alım varsayımlarını değiştirin; iki senaryo arasındaki maliyet farkının hangi aydan ve hangi kalemden geldiğini görün.</p>
+    </header>
+
+    <div class="bud reveal">
+      <div class="card bud-ctrl">
+        <div class="card-head">
+          <div><span class="mono-label">Şirket · bütçe dönemi</span><b>İştirak örneği · 2027</b></div>
+          <span class="demo-badge">Temsili</span>
+        </div>
+        <div class="seg w100 bud-sc" id="budSc">
+          <button class="is-on" data-s="A"><i class="sc-dot a"></i>A · Baz</button>
+          <button data-s="B"><i class="sc-dot b"></i>B · Büyüme</button>
+        </div>
+        <div class="bud-fields">
+          <label class="fld"><span>Ücret artış oranı <b id="bRateV">%25</b></span><input type="range" id="bRate" min="0" max="60" step="1" value="25"></label>
+          <div class="fld-row">
+            <label class="fld"><span>Artış ayı</span><select id="bRateM"></select></label>
+            <label class="fld"><span>Prim ödeme ayı</span><select id="bPrimM"></select></label>
+          </div>
+          <div class="fld-row">
+            <label class="fld"><span>İşveren prim oranı <small>(tahmini)</small></span><select id="bEmp"><option value="0.205">%20,5</option><option value="0.225">%22,5</option><option value="0.245">%24,5</option></select></label>
+            <label class="fld chk"><input type="checkbox" id="bIkr" checked><span>İkramiye (16 maaş)</span></label>
+          </div>
+        </div>
+        <div class="hires">
+          <div class="hires-head"><span class="mono-label">Ek kişiler · planlanan işe alımlar</span></div>
+          <ul class="hire-list" id="hireList"></ul>
+          <div class="hire-add">
+            <select id="hPos" aria-label="Pozisyon"><option value="Yazılım Uzmanı|110000">Yazılım Uzmanı</option><option value="Şube Personeli|62000">Şube Personeli</option><option value="Risk Analisti|95000">Risk Analisti</option><option value="Müşteri Temsilcisi|58000">Müşteri Temsilcisi</option></select>
+            <select id="hCnt" aria-label="Adet"><option>1</option><option>2</option><option selected>5</option><option>10</option><option>20</option></select>
+            <select id="hMon" aria-label="İşe başlama ayı"></select>
+            <button class="btn btn-soft btn-sm" id="hAdd">+ Ekle</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bud-out">
+        <div class="bud-kpis">
+          <div><small><i class="sc-dot a"></i>Senaryo A · yıllık</small><b id="kA">—</b></div>
+          <div><small><i class="sc-dot b"></i>Senaryo B · yıllık</small><b id="kB">—</b></div>
+          <div class="diff"><small>Fark (B − A)</small><b id="kD">—</b><span id="kDp"></span></div>
+        </div>
+        <div class="card bud-chart">
+          <div class="card-head"><div><span class="mono-label">Toplam işveren maliyeti · aylık</span><b id="budChartTitle">Ay seçerek farkı inceleyin</b></div><div class="legend"><span><i class="sc-dot a"></i>A</span><span><i class="sc-dot b"></i>B</span></div></div>
+          <div class="gbars" id="gbars"></div>
+        </div>
+        <div class="card bud-why">
+          <div class="card-head"><div><span class="mono-label">Farkın kaynağı</span><b id="whyTitle">Yıl geneli · bütçe kalemine göre</b></div><button class="btn btn-ghost btn-sm" id="whyAll" hidden>Yıl geneline dön</button></div>
+          <div class="why" id="why"></div>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Hesaplama gösterim amaçlı sadeleştirilmiştir. Modül; ilgili ayın yasal parametrelerini, kümülatif gelir vergisi matrahını ve farklı aylarda devreye giren varsayımları aynı hesaplama akışında işler.</p>
+  </div>
+</section>
+
+<!-- ============ 12 FAZ II MODÜLLERİ ============ -->
+<section class="sec" id="moduller" data-title="Modüller" data-sub="SGK · Muhasebe · Ücret artışı · Şifreleme">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal"><span class="num">12</span>Faz II Modülleri</div>
+      <h2 class="reveal">Her modül, mevcut sonuçlarla <em>doğrulanarak</em> taşınıyor.</h2>
+      <p class="lead reveal">SGK işlemleri, muhasebeleştirme ve ücret artışı yeni mimaride yeniden geliştiriliyor; kritik veriler şifreli yapıya geçiyor. Her adımda yeni uygulamanın çıktıları mevcut sistemle karşılaştırılıyor.</p>
+    </header>
+
+    <div class="tabs reveal" id="modTabs" role="tablist">
+      <button class="tab is-on" data-tab="sgk" role="tab"><i data-i="shield"></i>SGK İşlemleri</button>
+      <button class="tab" data-tab="muh" role="tab"><i data-i="file"></i>Muhasebeleştirme</button>
+      <button class="tab" data-tab="ucret" role="tab"><i data-i="chart"></i>Ücret Artışı</button>
+      <button class="tab" data-tab="sifre" role="tab"><i data-i="lock"></i>Şifreli Geçiş</button>
+      <span class="tab-ink"></span>
+    </div>
+
+    <!-- SGK -->
+    <div class="tabpanel is-on" data-panel="sgk">
+      <div class="mod2">
+        <div class="card">
+          <div class="card-head">
+            <div class="row-gap">
+              <select class="sel" id="sgkIs" aria-label="İşyeri"><option>Genel Müdürlük · 1•••••34</option><option>Bölge Müdürlüğü · 1•••••71</option><option>Şube · 1•••••08</option></select>
+              <select class="sel" id="sgkDon" aria-label="Dönem"><option>Aralık 2026</option><option>Kasım 2026</option></select>
+            </div>
+            <div class="row-gap">
+              <button class="btn btn-soft btn-sm" id="sgkPrep">SGK verisini hazırla</button>
+              <button class="btn btn-primary btn-sm" id="sgkCmp" disabled>Mevcut sistemle karşılaştır</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl" id="sgkTbl">
+              <thead><tr><th>Sicil</th><th class="r">PEK</th><th class="r">Prim gün</th><th>Eksik gün</th><th class="r">Yeni uygulama</th><th class="r">Mevcut sistem</th><th></th></tr></thead>
+              <tbody><tr><td colspan="7" class="empty-row">İşyeri ve dönem seçip verileri hazırlayın.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="batchbar"><span id="sgkTxt">Paralel doğrulama bekleniyor</span><div class="bb-track"><span id="sgkFill"></span></div></div>
+        </div>
+        <div class="card fn-card">
+          <span class="mono-label">Modül işlevleri</span>
+          <ul class="fn-list"><li>Prim bilgileri işlemleri</li><li>Devir SGK işlemleri</li><li>SGK giriş ve çıkış işlemleri</li><li>Raporlar</li></ul>
+          <p class="footnote">Prime esas kazanç, prim gün sayısı ve ilgili tahakkuk bilgileri mevcut bordro kurallarına göre işlenir; çıktılar işyeri ve dönem bazında mevcut sistemle karşılaştırılarak doğrulanır.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUHASEBE -->
+    <div class="tabpanel" data-panel="muh">
+      <div class="mod2">
+        <div class="card">
+          <div class="card-head">
+            <div><span class="mono-label">Bordro alanı → fiş satırı → hesap</span><b>Parametrik hesap eşleştirme</b></div>
+            <div class="row-gap">
+              <select class="sel" id="muhDep" aria-label="Departman"><option value="01">Genel Müdürlük</option><option value="02">Bölge Müdürlüğü</option><option value="03">Şube Ağı</option></select>
+              <button class="btn btn-primary btn-sm" id="muhGo"><i data-i="play"></i> Fiş üret ve doğrula</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl map" id="muhTbl">
+              <thead><tr><th>Bordro alanı</th><th>Fiş satırı</th><th>Hesap kodu <span class="demo-badge sm">örnek</span></th><th class="r">Tutar</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card recon">
+          <span class="mono-label">Aktarım öncesi kontrol</span>
+          <div class="recon-rows">
+            <div><span>Fiş borç toplamı</span><b id="rB">—</b></div>
+            <div><span>Fiş alacak toplamı</span><b id="rA">—</b></div>
+            <div><span>Bordro tahakkuk toplamı</span><b id="rT">—</b></div>
+          </div>
+          <div class="recon-res" id="rRes"><span class="pill idle">Henüz çalıştırılmadı</span></div>
+          <p class="footnote">Bir alanın hesap kodunu “Eşlenmedi” yapıp tekrar deneyin: kontrol aktarımı durdurur.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÜCRET ARTIŞI -->
+    <div class="tabpanel" data-panel="ucret">
+      <div class="mod2">
+        <div class="card">
+          <div class="card-head">
+            <div><span class="mono-label">Ücret artış senaryosu</span><b>2027 genel artış</b></div>
+            <div class="seg" id="uaType"><button class="is-on" data-t="oran">Oran</button><button data-t="tutar">Tutar</button></div>
+          </div>
+          <div class="ua-ctrl">
+            <div class="ua-groups" id="uaGroups"></div>
+            <label class="fld"><span id="uaValL">Artış oranı <b id="uaValV">%25</b></span><input type="range" id="uaVal" min="0" max="60" value="25"></label>
+            <label class="fld"><span>Geçerlilik tarihi</span><select class="sel" id="uaDate"><option>01.01.2027</option><option>01.04.2027</option><option>01.07.2027</option></select></label>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl" id="uaTbl">
+              <thead><tr><th></th><th>Çalışan</th><th>Artış grubu</th><th class="r">Mevcut</th><th class="r">Yeni</th><th class="r">Fark</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="ua-foot"><span id="uaSum"></span><button class="btn btn-primary btn-sm" id="uaFix">Kesinleştir</button></div>
+        </div>
+        <div class="card fn-card">
+          <span class="mono-label">Modül işlevleri</span>
+          <ul class="fn-list"><li>Ücret artış grupları tanımlama</li><li>Ücret artış senaryoları tanımlama</li><li>Ücret artış hesaplama</li><li>Ücret artış kesinleştirme</li><li>Raporlar</li></ul>
+          <p class="footnote">Artış oran veya tutar olarak, kişi bazında ya da toplu uygulanır. Onaylanan değişiklikler geçerlilik tarihiyle ücret kayıtlarına işlenir ve ilgili bordro dönemine doğru yansıdığı test edilir. Satırlardaki kutularla kişi bazında kapsam belirleyin.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ŞİFRELİ GEÇİŞ -->
+    <div class="tabpanel" data-panel="sifre">
+      <div class="mod2">
+        <div class="card">
+          <div class="card-head">
+            <div><span class="mono-label">Şifreleme kapsamı</span><b>Kritik bordro alanları</b></div>
+            <button class="btn btn-primary btn-sm" id="encGo"><i data-i="play"></i> Geçişi başlat</button>
+          </div>
+          <ul class="enc-fields" id="encFields"></ul>
+          <div class="enc-prog" id="encProg"></div>
+        </div>
+        <div class="card fn-card">
+          <span class="mono-label">Geçiş doğrulaması</span>
+          <ul class="verify" id="encVerify">
+            <li data-v="0">Bordro sonuçları geçiş öncesi ve sonrası karşılaştırılır</li>
+            <li data-v="1">Rapor çıktıları karşılaştırılır</li>
+            <li data-v="2">İşlem süreleri ölçülerek performans etkisi değerlendirilir</li>
+            <li data-v="3">Yeni kayıtlar veritabanına şifreli yazılır</li>
+          </ul>
+          <div class="keybox"><i data-i="key"></i><p>Anahtar yönetimi ve yetkili erişim, kurumun bilgi güvenliği gereksinimleri doğrultusunda tasarlanır.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 YZ DESTEKLİ KONTROL ============ -->
+<section class="sec alt" id="yz" data-title="YZ Kontrol" data-sub="Kesinleştirme öncesi akıllı kontrol">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="eyebrow reveal"><span class="num">13</span>Yapay Zekâ Destekli Bordro Kontrolü · Faz II</div>
+      <h2 class="reveal">Kesinleştirmeden önce, <em>olağan dışı</em> olan öne çıkar.</h2>
+      <p class="lead reveal">Geçmiş dönem verilerinden yararlanan karar destek modülü; ücret, prim, fazla mesai ve kesintilerdeki olağan dışı değişimleri bulur, incelenecek kayıtları önceliklendirir ve farka katkı yapan kalemleri gösterir. Son karar her zaman bordro uzmanınındır.</p>
+    </header>
+
+    <div class="ai reveal">
+      <div class="card ai-queue">
+        <div class="card-head">
+          <div><span class="mono-label">Aralık 2026 · kesinleştirme öncesi</span><b id="aiHead">Kontrol bekleniyor</b></div>
+          <div class="row-gap">
+            <div class="seg" id="aiMode"><button class="is-on" data-m="ai">YZ destekli</button><button data-m="rule">Kural tabanlı</button></div>
+            <button class="btn btn-primary btn-sm" id="aiRun"><i data-i="spark"></i> Analizi çalıştır</button>
+          </div>
+        </div>
+        <div class="ai-scan" id="aiScan"></div>
+        <ul class="ai-list" id="aiList"><li class="ai-empty">Analizi çalıştırın; incelenmesi gereken kayıtlar öncelik sırasıyla burada listelenir.</li></ul>
+      </div>
+
+      <div class="card ai-detail" id="aiDetail">
+        <div class="ai-ph"><i data-i="spark"></i><p>Bir kaydı seçin; farka katkı yapan bordro kalemleri burada görünür.</p></div>
+      </div>
+    </div>
+
+    <div class="ai-foot reveal">
+      <div class="ai-final">
+        <div><span class="mono-label">Uzman onayı</span><b id="aiProg">0 / 0 kayıt incelendi</b><div class="bb-track"><span id="aiFill"></span></div></div>
+        <button class="btn btn-primary" id="aiFinal" disabled>Bordroyu kesinleştir</button>
+      </div>
+      <div class="ai-metrics">
+        <span class="mono-label">Kural tabanlı kontrolle karşılaştırılacak ölçütler</span>
+        <div class="metrics">
+          <div><i data-i="check"></i><b>Yakalanma oranı</b><small>Uzmanca doğrulanan hatalardan yakalananlar</small><span class="pill info">Ölçülecek</span></div>
+          <div><i data-i="x"></i><b>Gereksiz uyarı oranı</b><small>Hata çıkmayan uyarıların payı</small><span class="pill info">Ölçülecek</span></div>
+          <div><i data-i="refresh"></i><b>İnceleme süresi</b><small>Kesinleştirme öncesi harcanan süre</small><span class="pill info">Ölçülecek</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="footnote">Örnek gösterim; kayıtlar ve skorlar temsilidir. Gerçek performans, karşılaştırmalı testlerde ölçülecektir.</p>
+  </div>
+</section>
+
+<!-- ============ 14 ÖZET ============ -->
 <section class="sec summary" id="ozet" data-title="Özet" data-sub="Genel değerlendirme">
   <div class="wrap">
     <header class="sec-head">
-      <div class="eyebrow reveal"><span class="num">10</span>Genel Değerlendirme</div>
+      <div class="eyebrow reveal"><span class="num">14</span>Genel Değerlendirme</div>
       <h2 class="reveal">Bankacılık ölçeğinde bordro: <em>entegre, güvenli, size özel.</em></h2>
     </header>
     <div class="sum-grid reveal">
@@ -1684,6 +2317,9 @@ body.present.idle{cursor:none}
       <button class="sum" data-goto="guvenlik"><span class="s-n">04</span><i data-i="shield"></i><b>Güvenlik yapıları</b><p>LDAP, çift onay, loglama ve veri şifreleme</p><span class="s-go">İncele <i data-i="arrow"></i></span></button>
       <button class="sum" data-goto="ozel"><span class="s-n">05</span><i data-i="sliders"></i><b>Bankaya özel geliştirmeler</b><p>Bordro, tanımlama ve raporlama ekranları</p><span class="s-go">İncele <i data-i="arrow"></i></span></button>
       <button class="sum" data-goto="istirakler"><span class="s-n">06</span><i data-i="spark"></i><b>Süren dönüşüm</b><p>İştirak uygulamalarının tek uygulama ve veritabanına taşınması</p><span class="s-go">İncele <i data-i="arrow"></i></span></button>
+      <button class="sum" data-goto="faz2"><span class="s-n">07</span><i data-i="monitor"></i><b>Yeni nesil mimari</b><p>Oracle Forms’tan .NET MVC’ye, web tabanlı sürüm yükseltme</p><span class="s-go">İncele <i data-i="arrow"></i></span></button>
+      <button class="sum" data-goto="butce"><span class="s-n">08</span><i data-i="chart"></i><b>Bütçe ve planlama</b><p>Senaryo bazlı personel bütçesi, SGK, muhasebe ve ücret artışı modülleri</p><span class="s-go">İncele <i data-i="arrow"></i></span></button>
+      <button class="sum" data-goto="yz"><span class="s-n">09</span><i data-i="spark"></i><b>YZ destekli kontrol</b><p>Kesinleştirme öncesi olağan dışı değişimlerin önceliklendirilmesi</p><span class="s-go">İncele <i data-i="arrow"></i></span></button>
     </div>
 
     <div class="closing reveal">
@@ -2521,25 +3157,30 @@ $('#dualGo').onclick = dualPlay;
    07 · ÖZEL GELİŞTİRMELER
    ========================================================== */
 function inkTo(btn) {
-  const ink = $('#tabInk');
   if (!btn || !btn.offsetWidth) return;
+  const ink = $('.tab-ink', btn.parentElement);
   ink.style.left = btn.offsetLeft + 'px';
   ink.style.width = btn.offsetWidth + 'px';
 }
+const tabHooks = {};
 function setTab(name) {
   const btn = $(`.tab[data-tab="${name}"]`);
-  $$('.tab').forEach(t => { t.classList.toggle('is-on', t === btn); t.setAttribute('aria-selected', t === btn); });
-  $$('.tabpanel').forEach(p => {
+  if (!btn) return;
+  const bar = btn.parentElement, root = bar.parentElement;
+  $$('.tab', bar).forEach(t => { t.classList.toggle('is-on', t === btn); t.setAttribute('aria-selected', t === btn); });
+  $$(':scope > .tabpanel', root).forEach(p => {
     const show = p.dataset.panel === name;
     p.classList.toggle('is-on', show);
     p.classList.remove('entering');
     if (show) { void p.offsetWidth; p.classList.add('entering'); $$('.reveal', p).forEach(r => r.classList.add('in')); }
   });
   inkTo(btn);
+  tabHooks[name] && tabHooks[name]();
 }
-$('#ozelTabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setTab(b.dataset.tab); });
-addEventListener('resize', () => inkTo($('.tab.is-on')));
-document.fonts?.ready.then(() => inkTo($('.tab.is-on')));
+$$('.tabs').forEach(bar => bar.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setTab(b.dataset.tab); }));
+const inkAll = () => $$('.tab.is-on').forEach(inkTo);
+addEventListener('resize', inkAll);
+document.fonts?.ready.then(inkAll);
 setTab('tanim');
 
 /* --- Tanımlama: maker / checker --- */
@@ -2919,6 +3560,486 @@ $('#phases').addEventListener('click', e => { const b = e.target.closest('.phase
 $('#consPlay').onclick = () => { consApply(0); setTimeout(() => consTween(1, 3600), 300); };
 consApply(0);
 onEnter.istirakler = () => setTimeout(() => { if (consT === 0) consTween(1, 3600); }, 900);
+
+/* ==========================================================
+   10 · FAZ II · Oracle Forms → .NET MVC
+   ========================================================== */
+const cmp = $('#compare'), cmpR = $('#cmpRange');
+let cmpAnim;
+const setCmp = v => { cmp.style.setProperty('--x', v + '%'); cmpR.value = v; };
+function cmpTween(to, dur = 1000) {
+  const from = +cmpR.value, t0 = performance.now();
+  cancelAnimationFrame(cmpAnim);
+  return new Promise(res => {
+    if (REDUCED) { setCmp(to); return res(); }
+    const st = t => { const k = clamp((t - t0) / dur, 0, 1); setCmp(lerp(from, to, easeIO(k))); k < 1 ? (cmpAnim = requestAnimationFrame(st)) : res(); };
+    cmpAnim = requestAnimationFrame(st);
+  });
+}
+cmpR.addEventListener('input', e => { cancelAnimationFrame(cmpAnim); cmpUser = true; setCmp(+e.target.value); });
+let cmpUser = false;
+setCmp(50);
+
+const WP = [
+  { t: 'Analiz ve Planlama', ic: 'list', d: 'Faz II kapsamındaki modüllerin analizi ve proje planlaması.' },
+  { t: 'Mimari Tasarım ve Altyapı', ic: 'network', d: '.NET MVC mimarisi; Faz I’de kurulan web tabanlı uygulamayla bütünleşik altyapı.' },
+  { t: 'Bütçe Modülü', ic: 'chart', go: 'butce', d: 'Personel maliyetlerini aylık ve yıllık bazda senaryolarla öngören bütçe modülü.', items: ['Senaryo tanımlama', 'Yasal parametre tanımlama', 'Ek kişi tanımlama', 'Kişilerin oluşturulması', 'Bütçe satır ve kalemleri', 'Bütçe bordro hesaplatma', 'Raporlama'] },
+  { t: 'SGK İşlemleri', ic: 'shield', go: 'moduller', tab: 'sgk', d: 'Tahakkuktan üretilen SGK verileri işyeri ve dönem bazında hazırlanır ve doğrulanır.', items: ['Prim bilgileri işlemleri', 'Devir SGK işlemleri', 'SGK giriş ve çıkış işlemleri', 'Raporlar'] },
+  { t: 'Bordro Muhasebeleştirme', ic: 'file', go: 'moduller', tab: 'muh', d: 'Tahakkuk sonuçlarından muhasebe kayıtları oluşturulur ve finans sistemine aktarılır.', items: ['Departman hesap kodları', 'Şirket hesap kodları', 'Hesap planı', 'Bordro fiş satırları', 'Bordro alanı · fiş satırı ilişkisi', 'Bordro muhasebeleştirme'] },
+  { t: 'Ücret Artış', ic: 'sliders', go: 'moduller', tab: 'ucret', d: 'Artışlar oran, tutar ve geçerlilik tarihine göre kişi bazında veya toplu uygulanır.', items: ['Ücret artış grupları', 'Ücret artış senaryoları', 'Ücret artış hesaplama', 'Ücret artış kesinleştirme', 'Raporlar'] },
+  { t: 'Şifreli Veri Saklama', ic: 'lock', go: 'moduller', tab: 'sifre', d: 'Kritik bordro verilerinin veritabanında şifreli saklanması; mevcut kayıtların şifreli yapıya geçişi.' },
+  { t: 'YZ Destekli Kontrol', ic: 'spark', go: 'yz', d: 'Kesinleştirme öncesi olağan dışı değişimleri önceliklendiren karar destek modülü.' },
+  { t: 'Sistem Testleri', ic: 'check', d: 'Birim, entegrasyon ve kullanıcı kabul testleri. Bütçe, SGK, muhasebe ve ücret artışı çıktıları mevcut uygulama sonuçlarıyla karşılaştırılır; canlıya geçiş kabul sonuçlarına göre planlanır.' },
+];
+const wpTrack = $('#wpTrack'), wpPanel = $('#wpPanel');
+wpTrack.innerHTML = WP.map((w, i) => `<button class="wp-b" role="tab" data-i="${i}"><span class="wp-n">${pad2(i + 1)}</span><span class="wp-t">${w.t}</span></button>`).join('') + '<span class="wp-fill"></span>';
+let wpCur = -1, wpAuto;
+function wpSet(i) {
+  wpCur = i;
+  const w = WP[i];
+  $$('.wp-b', wpTrack).forEach((b, k) => { b.classList.toggle('is-on', k === i); b.classList.toggle('past', k < i); b.setAttribute('aria-selected', k === i); });
+  $('.wp-fill', wpTrack).style.width = `calc((100% - 40px) * ${i / (WP.length - 1)})`;
+  wpPanel.innerHTML = `
+    <div class="wp-ph"><span class="wp-ic"><i data-i="${w.ic}"></i></span><div><span class="mono-label">${pad2(i + 1)}. İş paketi</span><b>${w.t}</b></div>
+    ${w.go ? `<button class="btn btn-ghost btn-sm" data-goto="${w.go}"${w.tab ? ` data-tab="${w.tab}"` : ''}>Canlı örnek <i data-i="arrow"></i></button>` : ''}</div>
+    <p>${w.d}</p>
+    ${w.items ? `<ul class="wp-items">${w.items.map((t, k) => `<li style="--d:${k * 60}ms"><i data-i="check"></i>${t}</li>`).join('')}</ul>` : ''}`;
+  paintIcons(wpPanel);
+  wpPanel.classList.remove('flip'); void wpPanel.offsetWidth; wpPanel.classList.add('flip');
+}
+wpTrack.addEventListener('click', e => { const b = e.target.closest('.wp-b'); if (!b) return; clearInterval(wpAuto); wpSet(+b.dataset.i); });
+wpSet(2);
+onEnter.faz2 = async () => {
+  await sleep(500);
+  if (!cmpUser) { await cmpTween(88, 700); await sleep(250); if (!cmpUser) await cmpTween(10, 1500); await sleep(400); if (!cmpUser) await cmpTween(50, 900); }
+  let k = 0;
+  wpSet(0);
+  clearInterval(wpAuto);
+  wpAuto = setInterval(() => { k++; if (k >= WP.length) { clearInterval(wpAuto); wpSet(2); return; } wpSet(k); }, 1500);
+};
+
+/* ==========================================================
+   11 · PERSONEL BORDRO BÜTÇESİ
+   ========================================================== */
+const MON = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+const MONL = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const mn = v => Math.abs(v) < 500 ? '₺0' : Math.abs(v) >= 1e6
+  ? '₺' + (v / 1e6).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mn'
+  : '₺' + nf.format(Math.round(v / 1000)) + ' bin';
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '');
+const BUD = { head: 420, avg: 88000, side: 6500 };
+const IKR_M = [2, 5, 8, 11];
+const SC = {
+  A: { rate: 25, rateM: 0, primM: 3, emp: .205, ikr: true, hires: [{ pos: 'Yazılım Uzmanı', sal: 110000, cnt: 5, m: 3 }] },
+  B: { rate: 30, rateM: 0, primM: 3, emp: .205, ikr: true, hires: [{ pos: 'Yazılım Uzmanı', sal: 110000, cnt: 10, m: 2 }, { pos: 'Şube Personeli', sal: 62000, cnt: 20, m: 6 }] },
+};
+const KAL = [['ucret', 'Ücret · mevcut çalışanlar'], ['ek', 'Ücret · ek kişiler'], ['ikr', 'İkramiye'], ['prim', 'Prim'], ['yan', 'Yemek, yol, yan haklar'], ['isv', 'İşveren primleri']];
+let bSel = 'A', bMonth = -1, budReady = false;
+function budCalc(s) {
+  return MON.map((_, m) => {
+    const ucret = BUD.head * BUD.avg * (m >= s.rateM ? 1 + s.rate / 100 : 1);
+    const ek = s.hires.reduce((a, h) => a + (m >= h.m ? h.cnt * h.sal : 0), 0);
+    const heads = BUD.head + s.hires.reduce((a, h) => a + (m >= h.m ? h.cnt : 0), 0);
+    const ikr = s.ikr && IKR_M.includes(m) ? ucret + ek : 0;
+    const prim = m === s.primM ? ucret * .8 : 0;
+    const yan = heads * BUD.side;
+    const isv = (ucret + ek + ikr + prim) * s.emp;
+    return { ucret, ek, ikr, prim, yan, isv, tot: ucret + ek + ikr + prim + yan + isv };
+  });
+}
+['#bRateM', '#bPrimM', '#hMon'].forEach(s => { $(s).innerHTML = MONL.map((m, i) => `<option value="${i}">${m}</option>`).join(''); });
+$('#hMon').value = 5;
+const gbars = $('#gbars');
+gbars.innerHTML = MON.map((m, i) => `<button class="gb" data-m="${i}" aria-label="${MONL[i]}"><span class="gb-col"><i class="a"></i><i class="b"></i></span><small>${m}</small></button>`).join('');
+const paintRange = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+
+function budRender() {
+  budReady = true;
+  const a = budCalc(SC.A), b = budCalc(SC.B);
+  const ta = a.reduce((s, r) => s + r.tot, 0), tb = b.reduce((s, r) => s + r.tot, 0), d = tb - ta;
+  animNum($('#kA'), ta, { fmt: mn }); animNum($('#kB'), tb, { fmt: mn });
+  animNum($('#kD'), d, { fmt: v => sgn(v) + mn(Math.abs(v)) });
+  $('#kDp').textContent = sgn(d) + '%' + Math.abs(d / ta * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  $('.bud-kpis .diff').classList.toggle('neg', d < 0);
+  const max = Math.max(...a.map(r => r.tot), ...b.map(r => r.tot)) * 1.04;
+  $$('.gb', gbars).forEach((g, i) => {
+    const [ia, ib] = $$('i', g);
+    ia.style.height = (a[i].tot / max * 100) + '%';
+    ib.style.height = (b[i].tot / max * 100) + '%';
+    g.title = `${MONL[i]} · A ${mn(a[i].tot)} · B ${mn(b[i].tot)}`;
+    g.classList.toggle('is-on', i === bMonth);
+  });
+  gbars.classList.toggle('picked', bMonth >= 0);
+  const pick = (arr, k) => bMonth < 0 ? arr.reduce((s, r) => s + r[k], 0) : arr[bMonth][k];
+  const rows = KAL.map(([k, l]) => ({ l, A: pick(a, k), B: pick(b, k) }));
+  const maxD = Math.max(1, ...rows.map(r => Math.abs(r.B - r.A)));
+  $('#why').innerHTML = `<div class="why-row why-h"><span>Bütçe kalemi</span><span>A</span><span>B</span><span></span><span>Fark</span></div>` + rows.map(r => {
+    const dd = r.B - r.A, cls = dd > 0 ? 'up' : dd < 0 ? 'dn' : '';
+    return `<div class="why-row"><span>${r.l}</span><b>${mn(r.A)}</b><b>${mn(r.B)}</b><div class="why-bar"><i class="${cls}" style="width:${Math.abs(dd) / maxD * 50}%"></i></div><em class="${cls}">${Math.abs(dd) < 1 ? '—' : sgn(dd) + mn(Math.abs(dd))}</em></div>`;
+  }).join('');
+  $('#whyTitle').textContent = bMonth < 0 ? 'Yıl geneli · bütçe kalemine göre' : `${MONL[bMonth]} 2027 · bütçe kalemine göre`;
+  $('#budChartTitle').textContent = bMonth < 0 ? 'Bir ay seçerek farkı inceleyin' : `${MONL[bMonth]}: A ${mn(a[bMonth].tot)} · B ${mn(b[bMonth].tot)}`;
+  $('#whyAll').hidden = bMonth < 0;
+}
+function hireRender() {
+  const s = SC[bSel];
+  $('#hireList').innerHTML = s.hires.length ? s.hires.map((h, i) => `<li><span class="hire-cnt">${h.cnt}×</span><div><b>${h.pos}</b><small>${MONL[h.m]} 2027’den itibaren · ${tl(h.sal)} brüt</small></div><button class="hire-x" data-i="${i}" aria-label="Kaldır"><i data-i="x"></i></button></li>`).join('')
+    : '<li class="hire-empty">Planlanan işe alım yok</li>';
+  paintIcons($('#hireList'));
+}
+function budLoad() {
+  const s = SC[bSel];
+  $('#bRate').value = s.rate; $('#bRateV').textContent = '%' + s.rate; paintRange($('#bRate'));
+  $('#bRateM').value = s.rateM; $('#bPrimM').value = s.primM; $('#bEmp').value = String(s.emp); $('#bIkr').checked = s.ikr;
+  $$('#budSc button').forEach(b => b.classList.toggle('is-on', b.dataset.s === bSel));
+  $('.bud-ctrl').dataset.sc = bSel;
+  hireRender();
+}
+const budUpd = () => { if (budReady) budRender(); };
+$('#budSc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bSel = b.dataset.s; budLoad(); });
+$('#bRate').addEventListener('input', e => { SC[bSel].rate = +e.target.value; $('#bRateV').textContent = '%' + e.target.value; paintRange(e.target); budUpd(); });
+$('#bRateM').addEventListener('change', e => { SC[bSel].rateM = +e.target.value; budUpd(); });
+$('#bPrimM').addEventListener('change', e => { SC[bSel].primM = +e.target.value; budUpd(); });
+$('#bEmp').addEventListener('change', e => { SC[bSel].emp = +e.target.value; budUpd(); });
+$('#bIkr').addEventListener('change', e => { SC[bSel].ikr = e.target.checked; budUpd(); });
+$('#hireList').addEventListener('click', e => { const x = e.target.closest('.hire-x'); if (!x) return; SC[bSel].hires.splice(+x.dataset.i, 1); hireRender(); budUpd(); });
+$('#hAdd').addEventListener('click', () => {
+  const [pos, sal] = $('#hPos').value.split('|');
+  const h = { pos, sal: +sal, cnt: +$('#hCnt').value, m: +$('#hMon').value };
+  SC[bSel].hires.push(h); hireRender(); budUpd();
+  toast(`Senaryo ${bSel}: ${h.cnt} ${pos}, ${MONL[h.m]} ayından itibaren hesaba katıldı`);
+});
+gbars.addEventListener('click', e => { const g = e.target.closest('.gb'); if (!g) return; bMonth = bMonth === +g.dataset.m ? -1 : +g.dataset.m; budRender(); });
+$('#whyAll').addEventListener('click', () => { bMonth = -1; budRender(); });
+budLoad();
+onEnter.butce = () => setTimeout(() => {
+  budRender();
+  setTimeout(() => {
+    if (bMonth >= 0) return;
+    const a = budCalc(SC.A), b = budCalc(SC.B);
+    let best = 0;
+    a.forEach((r, i) => { if (Math.abs(b[i].tot - r.tot) > Math.abs(b[best].tot - a[best].tot)) best = i; });
+    bMonth = best; budRender();
+  }, 1900);
+}, 450);
+
+/* ==========================================================
+   12 · FAZ II MODÜLLERİ
+   ========================================================== */
+// --- SGK
+const SGK = [
+  ['104•7', 142500, 30, ''], ['104•2', 98400, 30, ''], ['104•5', 118440, 28, '2 gün · 01 İstirahat'],
+  ['105•3', 87300, 30, ''], ['106•1', 60900, 25, '5 gün · 07 Puantaj'], ['103•7', 158000, 30, ''],
+];
+const SGK_F = [1, .86, .74];
+let sgkBusy = false;
+function sgkReset(msg = 'İşyeri ve dönem seçip verileri hazırlayın.') {
+  $('#sgkTbl tbody').innerHTML = `<tr><td colspan="7" class="empty-row">${msg}</td></tr>`;
+  $('#sgkCmp').disabled = true; $('#sgkPrep').disabled = false;
+  $('#sgkFill').style.width = '0'; $('#sgkTxt').textContent = 'Paralel doğrulama bekleniyor';
+}
+async function sgkPrep() {
+  if (sgkBusy) return; sgkBusy = true;
+  $('#sgkPrep').disabled = true;
+  const f = SGK_F[$('#sgkIs').selectedIndex] * ($('#sgkDon').selectedIndex ? .97 : 1);
+  const tb = $('#sgkTbl tbody'); tb.innerHTML = '';
+  for (const [id, pek, gun, eks] of SGK) {
+    const v = Math.round(pek * f);
+    tb.insertAdjacentHTML('beforeend', `<tr class="row-in"><td class="mono">${id}</td><td class="r mono">${tl(v)}</td><td class="r mono">${gun}</td><td>${eks ? `<span class="pill warn">${eks}</span>` : '<span class="muted">—</span>'}</td><td class="r mono">${tl(v)}</td><td class="r mono cmpv" data-v="${v}"><span class="muted">—</span></td><td class="st"></td></tr>`);
+    await sleep(130);
+  }
+  $('#sgkTxt').textContent = `${SGK.length} kayıt hazır · ${$('#sgkIs').value.split(' · ')[0]}`;
+  $('#sgkCmp').disabled = false; sgkBusy = false;
+}
+async function sgkCmp() {
+  if (sgkBusy) return; sgkBusy = true;
+  $('#sgkCmp').disabled = true;
+  const rows = $$('#sgkTbl tbody tr');
+  for (let i = 0; i < rows.length; i++) {
+    const c = $('.cmpv', rows[i]);
+    c.textContent = tl(+c.dataset.v);
+    $('.st', rows[i]).innerHTML = '<span class="pill ok">Eşleşti</span>';
+    rows[i].classList.add('hl'); setTimeout(() => rows[i].classList.remove('hl'), 600);
+    $('#sgkFill').style.width = ((i + 1) / rows.length * 100) + '%';
+    $('#sgkTxt').textContent = `${i + 1} / ${rows.length} kayıt karşılaştırıldı`;
+    await sleep(260);
+  }
+  $('#sgkTxt').textContent = `${rows.length} / ${rows.length} kayıt mevcut sistemle birebir eşleşti · fark ₺0`;
+  sgkBusy = false;
+}
+$('#sgkPrep').onclick = sgkPrep;
+$('#sgkCmp').onclick = sgkCmp;
+['#sgkIs', '#sgkDon'].forEach(s => $(s).addEventListener('change', () => { if (!sgkBusy) sgkReset('Seçim değişti · verileri yeniden hazırlayın.'); }));
+sgkReset();
+
+// --- Muhasebeleştirme
+const MUH = [
+  ['Brüt ücret', 'Ücret gideri', 'B', '740.10', 12480000],
+  ['İkramiye', 'İkramiye gideri', 'B', '740.11', 3120000],
+  ['SGK işveren payı', 'SGK işveren prim gideri', 'B', '740.20', 2886000],
+  ['İşsizlik sig. işveren payı', 'İşsizlik sigortası işveren gideri', 'B', '740.21', 312000],
+  ['Gelir vergisi', 'Ödenecek gelir vergisi', 'A', '360.01', 2580000],
+  ['Damga vergisi', 'Ödenecek damga vergisi', 'A', '360.02', 118404],
+  ['SGK primleri (işçi + işveren)', 'Ödenecek SGK primleri', 'A', '361.01', 5538000],
+  ['BES katkı payı', 'Ödenecek BES katkıları', 'A', '369.01', 468000],
+  ['Net ödeme', 'Personele borçlar', 'A', '335.01', 0],
+];
+const MUH_F = { '01': 1, '02': .62, '03': 1.85 };
+let muhAmts = [], muhBusy = false;
+function muhBuild() {
+  const dep = $('#muhDep').value, f = MUH_F[dep];
+  muhAmts = MUH.map(r => Math.round(r[4] * f));
+  const borc = muhAmts.reduce((s, v, i) => s + (MUH[i][2] === 'B' ? v : 0), 0);
+  const alacakExNet = muhAmts.reduce((s, v, i) => s + (MUH[i][2] === 'A' && i < MUH.length - 1 ? v : 0), 0);
+  muhAmts[MUH.length - 1] = borc - alacakExNet;
+  $('#muhTbl tbody').innerHTML = MUH.map((r, i) => `<tr data-i="${i}"><td>${r[0]}</td><td><span class="side ${r[2]}">${r[2]}</span>${r[1]}</td>
+    <td><select class="map-sel" aria-label="${r[0]} hesap kodu"><option value="1">${r[3]}.${dep}</option><option value="">Eşlenmedi</option></select></td><td class="r mono">${tl(muhAmts[i])}</td></tr>`).join('');
+  ['#rB', '#rA', '#rT'].forEach(s => { $(s).textContent = '—'; $(s)._v = 0; });
+  $('#rRes').innerHTML = '<span class="pill idle">Henüz çalıştırılmadı</span>';
+}
+async function muhRun() {
+  if (muhBusy) return; muhBusy = true;
+  $('#muhGo').disabled = true;
+  const rows = $$('#muhTbl tbody tr');
+  let b = 0, a = 0, t = 0, miss = 0;
+  rows.forEach(r => r.classList.remove('bad'));
+  for (let i = 0; i < rows.length; i++) {
+    const ok = $('.map-sel', rows[i]).value === '1', side = MUH[i][2], v = muhAmts[i];
+    if (side === 'B') t += v;
+    rows[i].classList.add('hl');
+    if (!ok) { miss++; rows[i].classList.add('bad'); }
+    else if (side === 'B') b += v; else a += v;
+    animNum($('#rB'), b, { dur: 300 }); animNum($('#rA'), a, { dur: 300 });
+    await sleep(170);
+    rows[i].classList.remove('hl');
+  }
+  animNum($('#rT'), t);
+  await sleep(450);
+  $('#rRes').innerHTML = miss
+    ? `<span class="pill bad">${miss} alan eşlenmedi · aktarım durduruldu</span><small>Fark: ${tl(Math.abs(b - a))}</small>`
+    : `<span class="pill ok"><i data-i="check"></i>Borç = Alacak = Tahakkuk</span><small>Fiş finans sistemine aktarıma hazır</small>`;
+  paintIcons($('#rRes'));
+  $('#muhGo').disabled = false; muhBusy = false;
+}
+$('#muhDep').addEventListener('change', muhBuild);
+$('#muhGo').onclick = muhRun;
+$('#muhTbl').addEventListener('change', e => { if (e.target.matches('.map-sel')) $('#rRes').innerHTML = '<span class="pill idle">Eşleştirme değişti · yeniden çalıştırın</span>'; });
+muhBuild();
+
+// --- Ücret artışı
+const UA_G = { gm: 'Genel Müdürlük', sube: 'Şube', uzman: 'Uzman kadro' };
+const UA = [
+  { n: 'A•••• Y••••', i: 'AY', g: 'gm', s: 85000 }, { n: 'M•••• K••••', i: 'MK', g: 'sube', s: 58200 },
+  { n: 'S•••• D••••', i: 'SD', g: 'uzman', s: 91400 }, { n: 'E•••• T••••', i: 'ET', g: 'sube', s: 61800 },
+  { n: 'B•••• Ö••••', i: 'BÖ', g: 'gm', s: 112000 }, { n: 'C•••• A••••', i: 'CA', g: 'uzman', s: 96500 },
+].map(r => ({ ...r, on: true }));
+const uaGrp = { gm: true, sube: true, uzman: true };
+let uaType = 'oran';
+$('#uaGroups').innerHTML = '<span class="mono-label">Artış grupları</span>' + Object.entries(UA_G).map(([k, l]) => `<button class="chip is-on" data-g="${k}"><i data-i="check"></i>${l}</button>`).join('');
+paintIcons($('#uaGroups'));
+function uaRender(dirty = true) {
+  const v = +$('#uaVal').value;
+  $('#uaValV').textContent = uaType === 'oran' ? '%' + v : tl(v);
+  paintRange($('#uaVal'));
+  let n = 0, sum = 0;
+  $('#uaTbl tbody').innerHTML = UA.map((r, i) => {
+    const inc = r.on && uaGrp[r.g];
+    const nw = inc ? Math.round(uaType === 'oran' ? r.s * (1 + v / 100) : r.s + v) : r.s;
+    if (inc) { n++; sum += nw - r.s; }
+    return `<tr class="${inc ? '' : 'off'}"><td><input type="checkbox" class="ua-ck" data-i="${i}" ${r.on ? 'checked' : ''} aria-label="${r.n} kapsamda"></td>
+      <td class="name"><span class="avatar">${r.i}</span>${r.n}</td><td>${UA_G[r.g]}</td><td class="r mono">${tl(r.s)}</td><td class="r mono"><b>${tl(nw)}</b></td>
+      <td class="r">${inc && nw > r.s ? `<span class="pill ok">+${tl(nw - r.s)}</span>` : '<span class="muted">—</span>'}</td></tr>`;
+  }).join('');
+  $('#uaSum').innerHTML = `<b>${n} çalışan</b> · aylık toplam artış <b>${tl(sum)}</b> · geçerlilik ${$('#uaDate').value}`;
+  if (dirty) { const f = $('#uaFix'); f.disabled = false; f.classList.remove('done'); f.textContent = 'Kesinleştir'; }
+  return n;
+}
+$('#uaType').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  uaType = b.dataset.t;
+  $$('#uaType button').forEach(x => x.classList.toggle('is-on', x === b));
+  const r = $('#uaVal');
+  if (uaType === 'oran') { r.max = 60; r.step = 1; r.value = 25; $('#uaValL').firstChild.textContent = 'Artış oranı '; }
+  else { r.max = 40000; r.step = 500; r.value = 15000; $('#uaValL').firstChild.textContent = 'Artış tutarı '; }
+  uaRender();
+});
+$('#uaVal').addEventListener('input', () => uaRender());
+$('#uaDate').addEventListener('change', () => uaRender());
+$('#uaGroups').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; uaGrp[c.dataset.g] = !uaGrp[c.dataset.g]; c.classList.toggle('is-on', uaGrp[c.dataset.g]); uaRender(); });
+$('#uaTbl').addEventListener('change', e => { if (e.target.matches('.ua-ck')) { UA[+e.target.dataset.i].on = e.target.checked; uaRender(); } });
+$('#uaFix').onclick = () => {
+  const n = uaRender(false);
+  if (!n) { toast('Kapsamda çalışan yok'); return; }
+  $$('#uaTbl tbody tr:not(.off)').forEach((tr, i) => setTimeout(() => tr.classList.add('hl'), i * 90));
+  $('#uaFix').disabled = true; $('#uaFix').classList.add('done'); $('#uaFix').textContent = 'Kesinleştirildi ✓';
+  toast(`${n} çalışanın ücret kaydı ${$('#uaDate').value} geçerlilikle güncellendi`);
+};
+uaRender(false);
+
+// --- Şifreli geçiş
+const ENC = [
+  ['TC kimlik no', '12••••••••46'], ['IBAN', 'TR•• 0006 2••• •••• 4471'], ['Brüt ücret', '85.000,00'],
+  ['Net ücret', '63.412,18'], ['Prim / ek ödemeler', '12.750,00'], ['Kesinti tutarları', '4.380,00'],
+];
+const cipherN = n => Array.from({ length: n }, () => B64[Math.random() * 64 | 0]).join('');
+let encState = 'idle';
+function encBuild() {
+  $('#encFields').innerHTML = ENC.map(([k, v], i) => `<li data-i="${i}"><label><input type="checkbox" class="ua-ck" checked> <span>${k}</span></label><code>${v}</code><span class="pill idle">Açık metin</span></li>`).join('');
+  $('#encProg').innerHTML = '';
+  $$('#encVerify li').forEach(li => { li.className = ''; const s = $('small', li); s && s.remove(); });
+  $('#encGo').innerHTML = '<i data-i="play"></i> Geçişi başlat'; paintIcons($('#encGo'));
+  encState = 'idle';
+}
+async function encRun() {
+  if (encState === 'run') return;
+  if (encState === 'done') { encBuild(); return; }
+  const lis = $$('#encFields li').filter(li => $('input', li).checked);
+  if (!lis.length) { toast('Şifreleme kapsamında alan yok'); return; }
+  encState = 'run'; $('#encGo').disabled = true;
+  $$('#encFields input').forEach(c => c.disabled = true);
+  const TOTAL = 1248000;
+  $('#encProg').innerHTML = `<div class="batchbar"><span id="encTxt">Mevcut kayıtlar şifreli yapıya geçiriliyor</span><div class="bb-track"><span id="encFill"></span></div><b class="mono" id="encN">0</b></div>`;
+  const steps = 24;
+  for (let s = 1; s <= steps; s++) {
+    $('#encFill').style.width = (s / steps * 100) + '%';
+    $('#encN').textContent = nf.format(Math.round(TOTAL * s / steps));
+    const li = lis[Math.floor((s - 1) / steps * lis.length)];
+    const code = $('code', li);
+    if (!li.classList.contains('enc')) { li.classList.add('enc'); scr(code); $('.pill', li).className = 'pill ok'; $('.pill', li).textContent = 'Şifreli'; }
+    await sleep(70);
+  }
+  $('#encTxt').textContent = `${nf.format(TOTAL)} kayıt · ${lis.length} alan şifreli`;
+  const res = ['Fark: 0', 'Birebir', 'Karşılaştırıldı', 'Aktif'];
+  for (const li of $$('#encVerify li')) { await sleep(380); li.classList.add('ok'); li.insertAdjacentHTML('beforeend', `<small>${res[li.dataset.v]}</small>`); }
+  encState = 'done'; $('#encGo').disabled = false;
+  $('#encGo').innerHTML = '<i data-i="refresh"></i> Sıfırla'; paintIcons($('#encGo'));
+}
+function scr(el) {
+  const len = 28; let k = 0;
+  const t = setInterval(() => { el.textContent = cipherN(len) + '=='; if (++k > 8) clearInterval(t); }, 45);
+}
+$('#encGo').onclick = encRun;
+encBuild();
+
+// first-visit autoplay per tab
+const tabSeen = new Set();
+tabHooks.sgk = () => {};
+tabHooks.muh = () => { if (!tabSeen.has('muh')) { tabSeen.add('muh'); setTimeout(muhRun, 500); } };
+tabHooks.sifre = () => { if (!tabSeen.has('sifre')) { tabSeen.add('sifre'); setTimeout(encRun, 600); } };
+onEnter.moduller = () => setTimeout(async () => {
+  if (!$('#sgkTbl .cmpv')) { await sgkPrep(); await sleep(400); }
+  if ($('#sgkTbl .cmpv .muted')) sgkCmp();
+}, 700);
+
+/* ==========================================================
+   13 · YAPAY ZEKÂ DESTEKLİ KONTROL
+   ========================================================== */
+const AI = [
+  { id: '10482', n: 'M•••• K••••', i: 'MK', s: 94, t: 'Fazla mesai, 12 dönem ortalamasının 3,4 katı', c: { 'Ücret': 0, 'Prim': 0, 'Fazla mesai': 18400, 'Kesinti': 0 }, rule: true,
+    why: 'Fazla mesai tutarı geçmiş dönem ortalamasının çok üzerinde; aynı birimdeki benzer çalışanlarda böyle bir artış görülmüyor.' },
+  { id: '10415', n: 'S•••• D••••', i: 'SD', s: 88, t: 'BES katkı kesintisi bu dönem hesaplanmamış', c: { 'Ücret': 0, 'Prim': 0, 'Fazla mesai': 0, 'Kesinti': 2740 }, rule: false,
+    why: 'Çalışanın BES kaydı aktif ancak kesinti oluşmamış. Toplam değişim küçük olduğu için eşik kurallarına takılmaz.' },
+  { id: '10457', n: 'A•••• Y••••', i: 'AY', s: 81, t: 'Ücret artışı grup ortalamasının üzerinde', c: { 'Ücret': 15300, 'Prim': 0, 'Fazla mesai': 0, 'Kesinti': 0 }, rule: true,
+    why: 'Ücret artışı %42; artış grubunun ortalaması %25. Ücret artış kaydının geçerlilik tarihi kontrol edilmeli.' },
+  { id: '10533', n: 'E•••• T••••', i: 'ET', s: 72, t: 'Performans primi iki dönemde hesaplanmış', c: { 'Ücret': 0, 'Prim': 22000, 'Fazla mesai': 0, 'Kesinti': 0 }, rule: true,
+    why: 'Prim Kasım döneminde ödenmiş, Aralık’ta yeniden hesaplanmış görünüyor.' },
+  { id: '10601', n: 'B•••• Ö••••', i: 'BÖ', s: 58, t: 'Net ödeme %18 düşmüş', c: { 'Ücret': 0, 'Prim': 0, 'Fazla mesai': -1200, 'Kesinti': -9800 }, rule: false,
+    why: 'Yeni bir icra kesintisi başlamış; tutarın yasal sınır içinde olduğu doğrulanmalı.' },
+  { id: '10377', n: 'C•••• A••••', i: 'CA', s: 41, t: 'Prim %35 artmış · birim ortalamasıyla uyumlu', c: { 'Ücret': 0, 'Prim': 3200, 'Fazla mesai': 0, 'Kesinti': 0 }, rule: true,
+    why: 'Değişim birimdeki genel prim artışıyla uyumlu; düşük öncelikli, bilgi amaçlı.' },
+];
+const NOISE = [
+  { id: '10288', n: 'K•••• Ş••••', i: 'KŞ', t: 'Brüt %100 artmış · ikramiye ayı', d: 64000 },
+  { id: '10342', n: 'H•••• G••••', i: 'HG', t: 'Brüt %100 artmış · ikramiye ayı', d: 71500 },
+  { id: '10519', n: 'N•••• E••••', i: 'NE', t: 'Brüt %100 artmış · ikramiye ayı', d: 58200 },
+  { id: '10655', n: 'D•••• U••••', i: 'DU', t: 'Önceki dönem kaydı yok · yeni giriş', d: 0 },
+  { id: '10662', n: 'Ö•••• B••••', i: 'ÖB', t: 'Önceki dönem kaydı yok · yeni giriş', d: 0 },
+];
+let aiMode = 'ai', aiItems = [], aiSel = -1, aiBusy = false, aiDone = false;
+const delta = r => r.c ? Object.values(r.c).reduce((a, b) => a + b, 0) : r.d;
+const prio = s => s >= 75 ? ['Yüksek', 'bad'] : s >= 50 ? ['Orta', 'warn'] : ['Düşük', 'idle'];
+function aiList() {
+  const L = $('#aiList');
+  L.innerHTML = aiItems.map((r, k) => {
+    const rv = r.rv ? `<span class="pill ${r.rv === 'err' ? 'bad' : 'ok'}">${r.rv === 'err' ? 'Hata · düzeltilecek' : 'Onaylandı'}</span>` : '';
+    const lead = aiMode === 'ai' ? `<span class="ai-score ${prio(r.s)[1]}">${r.s}</span>` : `<span class="ai-score rule">!</span>`;
+    const tag = aiMode === 'ai' ? (r.rule ? '' : '<span class="ai-tag">Kural tabanlıda yakalanmaz</span>') : '<span class="ai-tag">Kural: değişim &gt; %30</span>';
+    return `<li class="ai-it ${k === aiSel ? 'is-on' : ''} ${r.rv ? 'done' : ''}" data-k="${k}" style="--d:${k * 70}ms"><button>${lead}<div><b>${r.n} <small class="mono">· ${r.id}</small></b><span class="ai-t">${r.t}</span>${tag}</div>${rv || (aiMode === 'ai' ? `<span class="pill ${prio(r.s)[1]}">${prio(r.s)[0]}</span>` : '')}</button></li>`;
+  }).join('');
+  const n = aiItems.filter(r => r.rv).length;
+  $('#aiProg').textContent = `${n} / ${aiItems.length} kayıt incelendi`;
+  $('#aiFill').style.width = (aiItems.length ? n / aiItems.length * 100 : 0) + '%';
+  $('#aiFinal').disabled = aiDone || !aiItems.length || n < aiItems.length;
+}
+function spark(r) {
+  const base = 52000 + (+r.id % 97) * 180, d = delta(r);
+  const pts = Array.from({ length: 12 }, (_, i) => i === 11 ? base + d : base * (1 + Math.sin(i * 1.7 + +r.id) * .025));
+  const mx = Math.max(...pts) * 1.05, mi = Math.min(...pts) * .95;
+  const xy = pts.map((v, i) => [i / 11 * 236 + 2, 58 - (v - mi) / (mx - mi) * 54]);
+  return `<svg viewBox="0 0 240 62" class="ai-spark" aria-hidden="true"><polyline points="${xy.slice(0, 11).map(p => p.join(',')).join(' ')}" class="hist"/><polyline points="${xy.slice(10).map(p => p.join(',')).join(' ')}" class="now"/><circle cx="${xy[11][0]}" cy="${xy[11][1]}" r="4" class="dot"/></svg>`;
+}
+function aiDetail() {
+  const D = $('#aiDetail'), r = aiItems[aiSel];
+  if (!r) { D.innerHTML = '<div class="ai-ph"><i data-i="spark"></i><p>Bir kaydı seçin; farka katkı yapan bordro kalemleri burada görünür.</p></div>'; paintIcons(D); return; }
+  const d = delta(r);
+  let body;
+  if (aiMode === 'ai') {
+    const mx = Math.max(1, ...Object.values(r.c).map(Math.abs));
+    const C = 2 * Math.PI * 26;
+    body = `
+      <div class="ai-top"><div class="gauge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="g-bg"/><circle cx="32" cy="32" r="26" class="g-fg ${prio(r.s)[1]}" style="stroke-dasharray:${C * r.s / 100} ${C}"/></svg><b>${r.s}</b></div>
+      <div><span class="mono-label">Anomali skoru · ${prio(r.s)[0]} öncelik</span><p class="ai-why">${r.why}</p></div></div>
+      <span class="mono-label">Son 12 dönem · ilgili kalemler</span>${spark(r)}
+      <span class="mono-label">Farka katkı yapan kalemler</span>
+      <div class="contrib">${Object.entries(r.c).map(([k, v]) => `<div class="cb"><span>${k}</span><div class="why-bar"><i class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}" style="width:${Math.abs(v) / mx * 50}%"></i></div><em class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${v ? sgn(v) + tl(Math.abs(v)) : '—'}</em></div>`).join('')}</div>`;
+  } else {
+    body = `<div class="ai-rule"><span class="ai-score rule">!</span><div><span class="mono-label">Tetiklenen kural</span><b>Dönemsel toplam değişim &gt; %30</b><p class="ai-why">Bu örnekte kural yalnızca eşiği aşan toplam değişimi raporlar; farkın hangi kalemden geldiği ve önceliği uzman tarafından ayrıca incelenir.</p></div></div>
+      <div class="kv"><div><span>Toplam değişim</span><b>${d ? sgn(d) + tl(Math.abs(d)) : 'Önceki dönem yok'}</b></div><div><span>Öncelik</span><b class="muted">Yok</b></div></div>`;
+  }
+  D.innerHTML = `<div class="card-head"><div class="row-gap" style="align-items:center"><span class="avatar">${r.i}</span><div><span class="mono-label">Sicil ${r.id}</span><b>${r.n}</b></div></div><span class="demo-badge">Temsili</span></div>
+    ${body}
+    <div class="ai-act"><button class="btn btn-ghost btn-sm" data-rv="err"><i data-i="x"></i> Hata · düzeltilecek</button><button class="btn btn-primary btn-sm" data-rv="ok"><i data-i="check"></i> Olağan · onayla</button></div>`;
+  paintIcons(D);
+}
+function aiPick(k) { aiSel = k; aiList(); aiDetail(); }
+async function aiRun() {
+  if (aiBusy) return; aiBusy = true; aiDone = false;
+  $('#aiRun').disabled = true; aiSel = -1; aiItems = [];
+  $('#aiList').innerHTML = ''; aiDetail(); aiList();
+  $('#aiFinal').textContent = 'Bordroyu kesinleştir'; $('#aiFinal').classList.remove('done');
+  $('#aiScan').innerHTML = `<div class="batchbar"><span id="aiTxt">${aiMode === 'ai' ? '1.248 kayıt son 12 dönemle karşılaştırılıyor' : '1.248 kayda eşik kuralları uygulanıyor'}</span><div class="bb-track"><span id="aiSF"></span></div></div>`;
+  $('#aiHead').textContent = 'Analiz ediliyor…';
+  for (let s = 1; s <= 20; s++) { $('#aiSF').style.width = s * 5 + '%'; await sleep(55); }
+  aiItems = aiMode === 'ai' ? AI.map(r => ({ ...r })) : [...AI.filter(r => r.rule).map(r => ({ ...r })), ...NOISE.map(r => ({ ...r }))];
+  $('#aiTxt').textContent = aiMode === 'ai' ? `${aiItems.length} kayıt önceliklendirildi · 1.248 kayıt tarandı` : `${aiItems.length} uyarı · öncelik sırası yok`;
+  $('#aiHead').textContent = aiMode === 'ai' ? 'İncelenecek kayıtlar · öncelik sırasıyla' : 'Eşik kuralı uyarıları';
+  aiList();
+  aiBusy = false; $('#aiRun').disabled = false;
+  await sleep(500);
+  if (aiSel < 0 && aiItems.length) aiPick(0);
+}
+$('#aiRun').onclick = aiRun;
+$('#aiMode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || aiBusy || b.dataset.m === aiMode) return;
+  aiMode = b.dataset.m;
+  $$('#aiMode button').forEach(x => x.classList.toggle('is-on', x === b));
+  aiRun();
+});
+$('#aiList').addEventListener('click', e => { const li = e.target.closest('.ai-it'); if (li) aiPick(+li.dataset.k); });
+$('#aiDetail').addEventListener('click', e => {
+  const b = e.target.closest('[data-rv]'); if (!b || !aiItems[aiSel]) return;
+  aiItems[aiSel].rv = b.dataset.rv;
+  const nx = aiItems.findIndex(r => !r.rv);
+  if (nx >= 0) aiPick(nx); else { aiSel = -1; aiList(); aiDetail(); toast('Tüm kayıtlar incelendi · bordro kesinleştirilebilir'); }
+});
+$('#aiFinal').onclick = () => {
+  const errs = aiItems.filter(r => r.rv === 'err').length;
+  aiDone = true; aiList();
+  $('#aiFinal').textContent = 'Kesinleştirildi ✓'; $('#aiFinal').classList.add('done');
+  $('#aiHead').textContent = 'Aralık 2026 bordrosu uzman onayıyla kesinleştirildi';
+  toast(`Bordro kesinleştirildi · ${errs} kayıt düzeltme için işaretlendi`);
+};
+onEnter.yz = () => setTimeout(() => { if (!aiItems.length && !aiBusy) aiRun(); }, 700);
 
 /* ---------- boot ---------- */
 const startId = location.hash.slice(1);
